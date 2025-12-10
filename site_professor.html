@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boletim Escolar</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0f0; padding: 20px; }
+    h1 { text-align: center; margin-bottom: 20px; }
+    .container { max-width: 750px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);} 
+    input, button, select { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc; }
+    table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+    th { background: #eaeaea; font-weight: bold; }
+    .section-title { margin-top: 30px; font-size: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Boletim Escolar</h1>
+
+  <div class="container">
+
+    <div class="section-title">Matricular Aluno</div>
+    <input id="matriculaNome" type="text" placeholder="Nome do aluno" />
+    <input id="matriculaId" type="text" placeholder="Número de matrícula" />
+    <button onclick="matricularAluno()">Matricular</button>
+
+    <div class="section-title">Adicionar Notas</div>
+    <select id="alunoSelect"></select>
+
+    <select id="disciplina">
+      <option value="Matemática">Matemática</option>
+      <option value="Português">Português</option>
+      <option value="Ciências">Ciências</option>
+      <option value="História">História</option>
+      <option value="Geografia">Geografia</option>
+    </select>
+
+    <input id="nota1" type="number" placeholder="Nota 1" />
+    <input id="nota2" type="number" placeholder="Nota 2" />
+    <input id="nota3" type="number" placeholder="Nota 3" />
+
+    <button onclick="adicionarNota()">Adicionar ao Boletim</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Matrícula</th>
+          <th>Aluno</th>
+          <th>Disciplina</th>
+          <th>Nota 1</th>
+          <th>Nota 2</th>
+          <th>Nota 3</th>
+          <th>Média</th>
+        </tr>
+      </thead>
+      <tbody id="tabelaNotas"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const alunos = {}; 
+
+    function matricularAluno() {
+      const nome = document.getElementById('matriculaNome').value;
+      const id = document.getElementById('matriculaId').value;
+
+      if (!nome || !id) {
+        alert('Preencha todos os campos!');
+        return;
+      }
+
+      if (alunos[id]) {
+        alert('Matrícula já cadastrada!');
+        return;
+      }
+
+      alunos[id] = nome;
+
+      const select = document.getElementById('alunoSelect');
+      const option = document.createElement('option');
+      option.value = id;
+      option.textContent = `${nome} - Matrícula: ${id}`;
+      select.appendChild(option);
+
+      document.getElementById('matriculaNome').value = '';
+      document.getElementById('matriculaId').value = '';
+    }
+
+    function adicionarNota() {
+      const id = document.getElementById('alunoSelect').value;
+      const disciplina = document.getElementById('disciplina').value;
+      const n1 = parseFloat(document.getElementById('nota1').value);
+      const n2 = parseFloat(document.getElementById('nota2').value);
+      const n3 = parseFloat(document.getElementById('nota3').value);
+
+      if (!id || isNaN(n1) || isNaN(n2) || isNaN(n3)) {
+        alert('Preencha todas as notas e selecione um aluno!');
+        return;
+      }
+
+      const media = ((n1 + n2 + n3) / 3).toFixed(2);
+
+      const tabela = document.getElementById('tabelaNotas');
+      const linha = document.createElement('tr');
+      linha.innerHTML = `
+        <td>${id}</td>
+        <td>${alunos[id]}</td>
+        <td>${disciplina}</td>
+        <td>${n1}</td>
+        <td>${n2}</td>
+        <td>${n3}</td>
+        <td>${media}</td>
+      `;
+      tabela.appendChild(linha);
+
+      document.getElementById('nota1').value = '';
+      document.getElementById('nota2').value = '';
+      document.getElementById('nota3').value = '';
+    }
+  </script>
+</body>
+</html>
